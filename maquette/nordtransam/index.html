@@ -737,7 +737,10 @@ h1 .hl { color: var(--signal); }
     }
     function measure() {
       var rr = route.getBoundingClientRect();
-      target = lengthAtY(window.innerHeight * 0.56 - rr.top);
+      /* Over the last screen of the page the truck drifts down to the bottom edge, so it always reaches the end of the road */
+      var doc = document.documentElement, left = doc.scrollHeight - window.innerHeight - (window.pageYOffset || doc.scrollTop);
+      var k = Math.max(0, Math.min(1, 1 - left / window.innerHeight));
+      target = lengthAtY(window.innerHeight * (0.56 + 0.44 * k) - rr.top);
     }
     function frame() {
       raf = 0;
