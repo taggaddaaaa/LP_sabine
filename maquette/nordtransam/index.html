@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nordtransam · Maquette du site</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a black hero whose main object is the quote, written as a sentence to fill in. Below, black and white sections alternate along one road that winds from side to side on wide screens (straight in the left margin on phones), with a black truck that follows the scroll. Yellow is kept for the quote action and the road line. */
+:root {
+  --ink: #0c0c0b;
+  --ink-2: #1b1b18;
+  --paper: #ffffff;
+  --wash: #f4f3ee;
+  --signal: #ffd400;
+  --grey: #8c8a7e;
+
+  --gut-l: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+  --lane: 30px;
+  --pad: 64px;
+  --head-h: 60px;
+  --dock-h: 64px;
+  --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (min-width: 1000px) { :root { --lane: 104px; --pad: 128px; --head-h: 68px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ink); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+body::before { content: ""; position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--ink); }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+/* Section palettes */
+.light { --bg: var(--paper); --fg: var(--ink); --soft: #4a4941; --line: var(--ink); --hair: #dedccf; }
+.tint  { --bg: var(--wash);  --fg: var(--ink); --soft: #4a4941; --line: var(--ink); --hair: #d6d3c4; }
+.dark  { --bg: var(--ink);   --fg: #ffffff;    --soft: #c9c7bb; --line: #ffffff;    --hair: #3a3a34; }
+.light, .tint, .dark { background: var(--bg); color: var(--fg); }
+.light :focus-visible, .tint :focus-visible { outline-color: var(--ink); }
+
+.mono { font-family: var(--mono); font-size: 12px; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; }
+.h2 { font-stretch: 108%; font-weight: 800; letter-spacing: -.03em; line-height: .98; font-size: clamp(32px, 5.2vw, 64px); text-wrap: balance; }
+.lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--soft); max-width: 44ch; }
+/* Unconfirmed values */
+.tbc { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: .24em; text-decoration-color: var(--grey); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 52px; padding: 0 22px; font: 700 16px/1 var(--sans); font-stretch: 105%;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 3px; background: var(--ink); color: #fff;
+  transition: background-color .16s, color .16s, border-color .16s;
+}
+.btn:hover, .btn:focus-visible { background: var(--signal); color: var(--ink); }
+.btn-quote { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+.btn-quote:hover, .btn-quote:focus-visible { background: #fff; color: var(--ink); border-color: #fff; }
+.light .btn-quote, .tint .btn-quote, .card .btn-quote { border-color: var(--ink); }
+.light .btn-quote:hover, .tint .btn-quote:hover, .card .btn-quote:hover,
+.light .btn-quote:focus-visible, .tint .btn-quote:focus-visible, .card .btn-quote:focus-visible { background: var(--ink); color: var(--signal); border-color: var(--ink); }
+.btn .arr { display: inline-block; transition: transform .2s cubic-bezier(.2, .7, .2, 1); }
+.btn:hover .arr, .btn:focus-visible .arr { transform: translateX(5px); }
+.btn-lg { min-height: 60px; padding: 0 28px; font-size: 18px; }
+.btn-ghost { background: transparent; color: var(--fg, var(--ink)); border-color: var(--line, var(--ink)); }
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+
+/* Header */
+.top { position: sticky; z-index: 50; top: env(safe-area-inset-top, 0px); background: var(--ink); color: #fff; border-bottom: 1px solid #33332e; }
+.top-in { max-width: 1440px; margin-inline: auto; min-height: var(--head-h); padding-left: var(--gut-l); padding-right: var(--gut-r); display: flex; align-items: center; gap: 16px 28px; }
+.mark { font-stretch: 118%; font-weight: 800; font-size: 18px; letter-spacing: .01em; text-decoration: none; line-height: 1; margin-right: auto; }
+.nav { display: none; gap: 26px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; padding: 12px 0; }
+.nav a:hover, .nav a:focus-visible { color: var(--signal); }
+.top-tel { display: none; font-family: var(--mono); font-size: 14px; font-weight: 500; white-space: nowrap; user-select: all; }
+.top .btn .long { display: none; }
+@media (min-width: 700px) { .top-tel { display: block; } .top .btn .long { display: inline; } .top .btn .short { display: none; } }
+@media (min-width: 1100px) { .nav { display: flex; } .mark { font-size: 21px; } }
+
+/* Hero: the quote first */
+.hero { scroll-margin-top: calc(var(--head-h) + env(safe-area-inset-top, 0px)); }
+.hero-in { max-width: 1440px; margin-inline: auto; padding: 28px var(--gut-r) 0 var(--gut-l); display: grid; gap: 28px; }
+.hero-in > * { min-width: 0; }
+.eyebrow { color: var(--soft); margin-bottom: 18px; }
+h1 { font-stretch: 106%; font-weight: 800; letter-spacing: -.04em; line-height: .92; font-size: clamp(38px, 10.4vw, 64px); }
+h1 span { display: block; }
+h1 .hl { color: var(--signal); }
+.hero-lead { margin-top: 20px; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.42; color: var(--soft); max-width: 36ch; }
+.tel-block { margin-top: 26px; }
+.tel-num { display: block; font: 700 22px/1.1 var(--mono); user-select: all; }
+.tel-sub { display: block; margin-top: 6px; font-size: 14px; color: var(--soft); }
+@media (min-width: 1000px) {
+  .hero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; padding-top: 56px; }
+  h1 { font-size: min(4.9vw, 72px); }
+  .hero-side { padding-top: 12px; }
+}
+
+.card { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 20px 16px 22px; }
+.card :focus-visible { outline-color: var(--ink); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--ink); color: #4a4941; }
+.card-head b { color: var(--ink); font-weight: 700; }
+@media (min-width: 640px) { .card { padding: 28px 32px 30px; } }
+
+/* Who is asking: shipper or carrier */
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 20px; }
+.who legend { float: left; margin-right: 12px; padding: 12px 0; font-weight: 700; font-size: 15px; }
+.seg { display: inline-grid; grid-auto-flow: column; border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.seg label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.seg label + label { border-left: 2px solid var(--ink); }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--ink); color: #fff; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--signal); outline-offset: -5px; }
+
+/* The quote, written as a sentence */
+.sentence { font-stretch: 104%; font-weight: 700; font-size: clamp(22px, 2.15vw, 32px); line-height: 1.22; letter-spacing: -.025em; }
+.sentence + .sentence { margin-top: .5em; }
+.blank { display: inline-flex; flex-direction: column; vertical-align: baseline; margin: 0 .06em .42em; max-width: 100%; }
+.blank input {
+  width: var(--w, 6em); max-width: 100%; min-height: 46px; height: 1.4em; padding: 0 .24em;
+  border: 0; border-bottom: 3px solid var(--ink); border-radius: 4px 4px 0 0; background: var(--wash); color: var(--ink);
+  font: inherit; font-weight: 600; letter-spacing: inherit; line-height: 1.2; appearance: none; -webkit-appearance: none;
+}
+.blank input[type="date"] { width: auto; min-width: 6em; font-variant-numeric: tabular-nums; }
+.blank input::placeholder { color: #8f8d81; font-weight: 400; opacity: 1; }
+.blank input:hover { background: #ebe9df; }
+.blank input:focus { outline: 0; background: #fff; box-shadow: 0 0 0 3px var(--signal), 0 0 0 5px var(--ink); border-radius: 4px; }
+.blank label { width: 0; min-width: 100%; margin-top: 6px; font: 400 13px/1.25 var(--sans); letter-spacing: 0; color: #4a4941; }
+.nb { white-space: nowrap; }
+.nb .blank { white-space: normal; }
+.blank.is-invalid input { background: #fff6c2; }
+.blank.is-invalid label { color: var(--ink); font-weight: 700; }
+.blank.is-invalid label::before { content: "↳ À compléter : "; }
+@media (max-width: 640px) {
+  .blank { display: flex; margin: .3em 0 .8em; }
+  .blank input, .blank input[type="date"] { width: 100%; min-height: 52px; }
+  .punct { display: none; }
+  .nb { white-space: normal; }
+}
+.note-field { display: grid; gap: 6px; margin-top: 14px; }
+.note-field label { font-weight: 700; font-size: 15px; }
+.note-field small { font-weight: 400; color: #4a4941; }
+.note-field textarea {
+  width: 100%; min-height: 80px; padding: 12px 14px; resize: vertical; font: 500 16px/1.35 var(--sans); color: var(--ink);
+  background: var(--wash); border: 0; border-bottom: 3px solid var(--ink); border-radius: 4px 4px 0 0;
+}
+.note-field textarea:focus { outline: 0; background: #fff; box-shadow: 0 0 0 3px var(--signal), 0 0 0 5px var(--ink); border-radius: 4px; }
+.form-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
+.form-end p { flex: 1 1 200px; min-width: 0; font-size: 14px; color: #4a4941; }
+.form-error { margin-top: 12px; font-weight: 700; font-size: 15px; }
+.form-error:empty { display: none; }
+.done h2 { font-stretch: 108%; font-weight: 800; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.035em; line-height: 1; }
+.done > p { margin-top: 12px; max-width: 46ch; }
+.recap { margin: 22px 0; border-top: 2px solid var(--ink); }
+.recap div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid #dedccf; }
+.recap dt { color: #4a4941; padding-top: 3px; }
+.recap dd { font-weight: 700; overflow-wrap: anywhere; }
+
+.facts { max-width: 1440px; margin: 40px auto 0; padding: 0 var(--gut-r) 0 var(--gut-l); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.facts li { min-width: 0; padding: 16px 12px 20px 0; border-top: 1px solid var(--hair); }
+.facts b { display: block; font-stretch: 108%; font-weight: 800; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.03em; line-height: 1.08; }
+.facts span.mono { display: block; margin-top: 8px; color: var(--soft); font-size: 11px; }
+@media (min-width: 1000px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 72px; } .facts li { padding: 20px 24px 44px 0; } }
+
+/* Route: sections hung on the winding road */
+.route { position: relative; }
+.route-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; display: none; }
+.route.is-live .route-svg { display: block; }
+.r-road { fill: none; stroke: #26261f; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+.r-edge { fill: none; stroke: #55544b; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+.r-dash { fill: none; stroke: #f4f3ee; stroke-width: 2; stroke-dasharray: 12 14; opacity: .8; }
+.r-draw { fill: none; stroke: var(--signal); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.tv2 .t-body { fill: #fff; stroke: var(--ink); stroke-width: 1.4; }
+.tv2 .t-rib { stroke: #cfcec6; stroke-width: 1; }
+.tv2 .t-link { fill: #6b6a60; }
+.tv2 .t-cab { fill: var(--ink); stroke: #fff; stroke-width: 1.4; }
+.tv2 .t-glass { fill: #a9b0b3; }
+.tv2 .t-roof { fill: #2b2b27; }
+.tv2 .t-mirror { fill: #fff; stroke: var(--ink); stroke-width: .8; }
+.tv2 .t-light { fill: var(--signal); }
+.tv2 .t-stop { fill: #e5372b; }
+@media (max-width: 999px) { .r-road { stroke-width: 12; } .r-edge { stroke-width: 14; } .r-draw { stroke-width: 3; } }
+
+.sec { position: relative; scroll-margin-top: calc(var(--head-h) + env(safe-area-inset-top, 0px)); }
+.sec-in { position: relative; max-width: 1440px; margin-inline: auto; padding: var(--pad) var(--gut-r) var(--pad) calc(var(--gut-l) + var(--lane)); }
+.node { position: absolute; top: calc(var(--pad) + 2px); left: calc(var(--gut-l) + var(--lane) / 2 - 15px); width: 14px; height: 14px; border-radius: 2px; background: var(--grey); box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px #fff; z-index: 4; display: none; transition: background-color .3s; }
+.route.is-live .node { display: block; }
+.node.is-passed { background: var(--signal); }
+.km { color: var(--soft); margin-bottom: 22px; font-weight: 500; }
+@media (min-width: 1000px) {
+  .sec-in { padding-inline: calc(var(--gut-l) + var(--lane)) calc(var(--gut-r) + var(--lane)); }
+  .node { left: calc(var(--gut-l) + var(--lane) / 2 - 7px); }
+  .sec--r .node { left: auto; right: calc(var(--gut-r) + var(--lane) / 2 - 7px); }
+}
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; }
+.grid > * { min-width: 0; }
+.sec-head { display: grid; gap: 18px; margin-bottom: 40px; }
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .sec-head { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; margin-bottom: 60px; }
+  .sec-head .h2 { grid-column: 1 / span 7; }
+  .sec-head .lead { grid-column: 9 / span 4; }
+}
+
+/* Services */
+.svc { border-top: 2px solid var(--line); }
+.svc li { display: grid; gap: 12px 24px; padding: 24px 0 26px; border-bottom: 1px solid var(--line); }
+.svc h3 { font-stretch: 106%; font-weight: 800; font-size: clamp(24px, 2.8vw, 36px); letter-spacing: -.03em; line-height: 1.02; }
+.svc p { color: var(--soft); max-width: 46ch; }
+.svc .mono { margin-top: 8px; font-size: 11px; }
+.svc .btn { justify-self: start; }
+@media (min-width: 1000px) {
+  .svc li { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; padding: 28px 0 30px; }
+  .svc h3 { grid-column: 1 / span 5; }
+  .svc .svc-txt { grid-column: 6 / span 4; }
+  .svc .btn { grid-column: 10 / span 3; justify-self: end; }
+}
+.fleet { display: grid; gap: 28px 24px; margin-top: 52px; }
+.fleet figure { min-width: 0; }
+.fleet svg { display: block; width: 100%; max-width: 280px; height: auto; }
+.fleet figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; }
+.fleet figcaption small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--soft); }
+.fleet-title { color: var(--soft); }
+@media (min-width: 700px) { .fleet { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fleet-title { grid-column: 1 / -1; } }
+
+/* Everywhere */
+.big { font-stretch: 110%; font-weight: 900; letter-spacing: -.05em; line-height: .86; font-size: clamp(54px, 14vw, 190px); }
+.big em { font-style: normal; color: var(--signal); }
+.reach { display: grid; gap: 0 24px; margin-top: 44px; }
+.reach li { min-width: 0; padding: 20px 0 26px; border-top: 2px solid var(--line); }
+.reach h3 { font-stretch: 106%; font-weight: 800; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 8px; }
+.reach p { color: var(--soft); max-width: 34ch; }
+@media (min-width: 800px) { .reach { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 64px; } .reach li { padding-right: 20px; } }
+
+/* Steps */
+.steps { display: grid; border-top: 2px solid var(--line); }
+.steps li { min-width: 0; padding: 20px 0 26px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; }
+.steps .n { font: 700 15px/1.7 var(--mono); grid-row: span 2; }
+.steps h3 { font-stretch: 106%; font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1.1; }
+.steps p { color: var(--soft); }
+@media (min-width: 1000px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps li { display: block; padding: 20px 24px 8px 0; border-bottom: 0; }
+  .steps li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .steps .n { display: block; margin-bottom: 56px; }
+  .steps h3 { font-size: 30px; margin-bottom: 10px; }
+}
+
+/* Why */
+.why { display: grid; border-top: 2px solid var(--line); }
+.why li { min-width: 0; padding: 26px 0 30px; border-bottom: 1px solid var(--line); }
+.why h3 { font-stretch: 106%; font-weight: 800; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.03em; line-height: 1.04; margin-bottom: 10px; }
+.why p { color: var(--soft); max-width: 40ch; }
+@media (min-width: 800px) {
+  .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why li { padding: 30px 32px 36px 0; }
+  .why li:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--line); }
+}
+
+/* Carriers */
+.band-list { border-top: 2px solid var(--line); }
+.band-list li { padding: 16px 0; border-bottom: 1px solid var(--hair); font-weight: 600; font-size: 18px; }
+.band-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
+.band-cta .tel { font: 500 15px/1 var(--mono); user-select: all; color: var(--soft); }
+@media (min-width: 1000px) { .band-main { grid-column: 1 / span 7; } .band-side { grid-column: 9 / span 4; align-self: end; } }
+
+/* FAQ */
+.faq { border-top: 2px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 64px; padding: 14px 0; font-stretch: 104%; font-weight: 700; font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -.015em; line-height: 1.2; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font: 400 26px/1 var(--mono); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 22px; color: var(--soft); max-width: 62ch; }
+@media (min-width: 1000px) { .faq-head { grid-column: 1 / span 4; } .faq { grid-column: 6 / span 7; } }
+
+/* Arrival */
+.end-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; }
+.sites { display: grid; gap: 0 24px; margin-top: 56px; border-top: 2px solid var(--line); }
+.sites > div { min-width: 0; padding: 20px 0 24px; border-bottom: 1px solid var(--hair); }
+.sites .mono { color: var(--soft); font-size: 11px; margin-bottom: 10px; }
+.sites .v { font: 700 clamp(17px, 1.7vw, 21px)/1.3 var(--mono); user-select: all; overflow-wrap: anywhere; }
+.sites .t { font-weight: 600; font-size: 18px; }
+@media (min-width: 800px) { .sites { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sites > div { border-bottom: 0; padding-right: 20px; } }
+
+/* Footer */
+.foot { border-top: 1px solid var(--hair); }
+.foot-in { max-width: 1440px; margin-inline: auto; padding: 28px var(--gut-r) 28px var(--gut-l); overflow: hidden; }
+.foot-mark { font-stretch: 100%; font-weight: 900; font-size: clamp(38px, 11.4vw, 172px); letter-spacing: -.05em; line-height: .86; white-space: nowrap; margin-left: -.03em; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--soft); }
+.foot-note { margin-top: 14px; font-size: 13px; color: var(--soft); }
+
+/* Phone dock */
+.dock { position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--ink); border-top: 1px solid #44443d; padding: 8px var(--gut-r) calc(8px + env(safe-area-inset-bottom, 0px)) var(--gut-l); }
+.dock .btn { min-height: 48px; padding: 0 10px; }
+.dock .btn-call { background: transparent; color: #fff; border-color: #fff; }
+.dock-num { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 6px 2px 8px; color: #fff; }
+.dock-num b { font: 700 22px/1.1 var(--mono); user-select: all; }
+.dock-num span { font-size: 13px; color: #c9c7bb; }
+@media (max-width: 699px) { .foot-in { padding-bottom: calc(var(--dock-h) + 28px + env(safe-area-inset-bottom, 0px)); } }
+@media (min-width: 700px) { .dock { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+<style>html,body{margin:0}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="#devis" aria-label="Nordtransam, retour en haut de page">NORDTRANSAM</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#partout">Où</a>
+      <a href="#methode">Méthode</a>
+      <a href="#transporteurs">Transporteurs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="top-tel"><span class="tbc">03 XX XX XX XX</span></span>
+    <a class="btn btn-quote btn-sm" href="#devis"><span class="long">Demander un devis</span><span class="short">Devis</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero dark" id="devis" aria-labelledby="hero-h">
+    <div class="hero-in">
+      <div class="hero-side">
+        <p class="eyebrow mono">Transport routier de marchandises · depuis 2015</p>
+        <h1 id="hero-h"><span>Nous enlevons.</span><span>Nous livrons.</span><span class="hl">C'est réglé.</span></h1>
+        <p class="hero-lead">Dites-nous ce qui doit partir et où. Un interlocuteur vous rappelle avec un prix.</p>
+        <p class="tel-block">
+          <span class="tel-num"><span class="tbc">03 XX XX XX XX</span></span>
+          <span class="tel-sub">Plus vite par téléphone, <span class="tbc">du lundi au vendredi, 6h à 19h</span></span>
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card-head mono"><b>Votre demande de devis</b><span>Gratuit · sans engagement</span></p>
+
+        <form id="quote-form" novalidate>
+          <fieldset class="who">
+            <legend>Vous êtes</legend>
+            <span class="seg">
+              <label><input type="radio" name="who" value="expediteur" checked>Expéditeur</label>
+              <label><input type="radio" name="who" value="transporteur">Transporteur ou affréteur</label>
+            </span>
+          </fieldset>
+
+          <p class="sentence">
+            <span id="s-lead">Bonjour, je souhaite faire enlever</span>
+            <span class="blank" style="--w:9.5em"><input id="f-goods" name="goods" type="text" required autocomplete="off" placeholder="6 palettes de tuiles"><label for="f-goods">Nature de la marchandise</label></span>
+            <span class="nb">d'un poids de
+            <span class="blank" style="--w:4.2em"><input id="f-weight" name="weight" type="text" required autocomplete="off" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" maxlength="8" placeholder="2400"><label for="f-weight">Poids total en kilos</label></span><span class="punct">kg</span></span>
+            <span class="nb">et de dimensions
+            <span class="blank" style="--w:9em"><input id="f-dims" name="dims" type="text" required autocomplete="off" placeholder="120 × 80 × 150 cm"><label for="f-dims">Longueur × largeur × hauteur</label></span><span class="punct">,</span></span>
+            <span id="s-from">à</span>
+            <span class="blank" style="--w:7em"><input id="f-pickup" name="pickup" type="text" required autocomplete="off" placeholder="Seclin"><label for="f-pickup">Enlèvement : ville ou code postal</label></span>
+            <span id="s-to">pour une livraison à</span>
+            <span class="blank" style="--w:7em"><input id="f-delivery" name="delivery" type="text" required autocomplete="off" placeholder="Lyon"><label for="f-delivery">Livraison : ville ou code postal</label></span>
+            <span class="nb">le
+            <span class="blank"><input id="f-date" name="date" type="date" required><label for="f-date">Date souhaitée</label></span><span class="punct">.</span></span>
+          </p>
+
+          <div id="step-2">
+            <p class="sentence">
+              Je suis
+              <span class="blank" style="--w:5em"><input id="f-firstname" name="firstname" type="text" required autocomplete="given-name" placeholder="Prénom"><label for="f-firstname">Prénom</label></span>
+              <span class="blank" style="--w:5.5em"><input id="f-name" name="name" type="text" required autocomplete="family-name" placeholder="Nom"><label for="f-name">Nom</label></span>
+              <span class="nb">de
+              <span class="blank" style="--w:7em"><input id="f-company" name="company" type="text" required autocomplete="organization" placeholder="Votre société"><label for="f-company">Société</label></span><span class="punct">,</span></span>
+              joignable au
+              <span class="blank" style="--w:7.8em"><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 00 00 00 00"><label for="f-phone">Téléphone</label></span>
+              <span class="nb">et à
+              <span class="blank" style="--w:9.5em"><input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="vous@societe.fr"><label for="f-email">Email</label></span><span class="punct">.</span></span>
+            </p>
+            <div class="note-field">
+              <label for="f-notes">Précisions <small>(facultatif) : hayon, horaires de réception, contraintes de chargement</small></label>
+              <textarea id="f-notes" name="notes" rows="2"></textarea>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+
+          <div class="form-end">
+            <button class="btn btn-quote btn-lg" type="button" id="f-next" hidden>Continuer <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn-quote btn-lg" type="submit" id="f-submit">Recevoir mon devis <span class="arr" aria-hidden="true">→</span></button>
+            <p id="f-hint"><span class="tbc">Réponse sous 1 heure ouvrée</span>.</p>
+          </div>
+        </form>
+
+        <div class="done" id="quote-done" hidden tabindex="-1" role="status" aria-live="polite">
+          <h2>Demande prête.</h2>
+          <p>Sur le site en ligne, elle arrive directement chez Nordtransam, qui vous rappelle.</p>
+          <dl class="recap">
+            <div><dt class="mono">Marchandise</dt><dd id="r-goods"></dd></div>
+            <div><dt class="mono">Enlèvement</dt><dd id="r-pickup"></dd></div>
+            <div><dt class="mono">Livraison</dt><dd id="r-delivery"></dd></div>
+            <div><dt class="mono">Date</dt><dd id="r-date"></dd></div>
+          </dl>
+          <button class="btn btn-ghost" type="button" id="quote-edit">Modifier ma demande</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li><b>Depuis 2015</b><span class="mono">Entreprise du Nord</span></li>
+      <li><b>Un interlocuteur</b><span class="mono">Du devis à la livraison</span></li>
+      <li><b><span class="tbc">1 heure ouvrée</span></b><span class="mono">Pour répondre à un devis</span></li>
+      <li><b>France et au-delà</b><span class="mono">Enlèvement où que vous soyez</span></li>
+    </ul>
+  </section>
+
+  <div class="route" id="route">
+    <svg class="route-svg" id="route-svg" aria-hidden="true" focusable="false">
+      <path class="r-edge"></path>
+      <path class="r-road"></path>
+      <path class="r-dash"></path>
+      <path class="r-draw"></path>
+      <g class="r-truck">
+        <g class="tv2">
+          <rect class="t-link" x="4" y="-4" width="8" height="8"></rect>
+          <rect class="t-body" x="-42" y="-9.5" width="48" height="19" rx="1.5"></rect>
+          <path class="t-rib" d="M-32 -8.5V8.5M-22 -8.5V8.5M-12 -8.5V8.5M-2 -8.5V8.5"></path>
+          <rect class="t-stop" x="-42.5" y="-8" width="2" height="4"></rect>
+          <rect class="t-stop" x="-42.5" y="4" width="2" height="4"></rect>
+          <rect class="t-mirror" x="20" y="-13" width="3.5" height="4" rx="1"></rect>
+          <rect class="t-mirror" x="20" y="9" width="3.5" height="4" rx="1"></rect>
+          <rect class="t-cab" x="10" y="-9.5" width="17" height="19" rx="3.5"></rect>
+          <rect class="t-roof" x="12" y="-7" width="6.5" height="14" rx="1.5"></rect>
+          <path class="t-glass" d="M20.5 -7.5h2.5q2 0 2 2v11q0 2 -2 2h-2.5z"></path>
+          <rect class="t-light" x="26.3" y="-8" width="1.6" height="3.5"></rect>
+          <rect class="t-light" x="26.3" y="4.5" width="1.6" height="3.5"></rect>
+        </g>
+      </g>
+    </svg>
+
+    <section class="sec light" id="services" aria-labelledby="services-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Services</p>
+        <div class="sec-head">
+          <h2 class="h2" id="services-h">Quatre façons de faire partir votre marchandise.</h2>
+          <p class="lead">Une pièce urgente, une tournée chaque semaine, trois palettes ou un camion complet. Dites ce que vous avez à transporter, nous vous disons comment.</p>
+        </div>
+        <ul class="svc">
+          <li>
+            <h3><span class="tbc">Transport express et urgent</span></h3>
+            <div class="svc-txt"><p>Un véhicule rien que pour votre marchandise. Il part tout de suite et roule directement jusqu'à la livraison.</p><p class="mono">Arrêt de ligne · pièce manquante · livraison du jour</p></div>
+            <a class="btn btn-ghost btn-sm" href="#devis" data-prefill="Transport express et urgent">Devis express <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <h3><span class="tbc">Lignes régulières</span></h3>
+            <div class="svc-txt"><p>Vos tournées et navettes planifiées, même chauffeur, mêmes horaires.</p><p class="mono">Navette inter-sites · tournée clients · flux fournisseurs</p></div>
+            <a class="btn btn-ghost btn-sm" href="#devis" data-prefill="Lignes régulières">Devis ligne régulière <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <h3><span class="tbc">Lots complets et partiels</span></h3>
+            <div class="svc-txt"><p>De la palette au camion complet.</p><p class="mono">Lot partiel · lot complet · avec ou sans hayon</p></div>
+            <a class="btn btn-ghost btn-sm" href="#devis" data-prefill="Lots complets et partiels">Devis lot <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <h3><span class="tbc">Affrètement et sous-traitance</span></h3>
+            <div class="svc-txt"><p>En renfort des transporteurs et commissionnaires.</p><p class="mono">Traction · tournée récurrente · pic d'activité</p></div>
+            <a class="btn btn-ghost btn-sm" href="#transporteurs">Voir la sous-traitance <span class="arr" aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+        <div class="fleet">
+          <p class="fleet-title mono">Le véhicule adapté à votre chargement</p>
+          <figure>
+            <svg viewBox="0 0 240 84" stroke="#0c0c0b" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path fill="#0c0c0b" d="M12 64V30a6 6 0 0 1 6-6h132l30 20h14a8 8 0 0 1 8 8v12z"/><path fill="#fff" d="M156 30l18 14h-18z"/>
+              <circle cx="54" cy="66" r="10" fill="#fff"/><circle cx="170" cy="66" r="10" fill="#fff"/><path d="M0 77h240" stroke-width="1" fill="none"/>
+            </svg>
+            <figcaption><span class="tbc">Utilitaire 20 m³</span><small>Pour l'urgent et les petits lots.</small></figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 240 84" stroke="#0c0c0b" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path fill="#0c0c0b" d="M20 10h130v48H20z"/><path fill="#0c0c0b" d="M156 64V28h24l16 16v20z"/><path fill="#fff" d="M162 34h14l10 10h-24z"/><path d="M14 30v34M2 64h14" stroke-width="3" fill="none"/>
+              <circle cx="56" cy="66" r="10" fill="#fff"/><circle cx="174" cy="66" r="10" fill="#fff"/><path d="M0 77h240" stroke-width="1" fill="none"/>
+            </svg>
+            <figcaption><span class="tbc">Porteur avec hayon</span><small>Chargement sans quai, palette par palette.</small></figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 240 84" stroke="#0c0c0b" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path fill="#0c0c0b" d="M6 10h166v44H6z"/><path fill="#0c0c0b" d="M180 64V24h26l14 16v24z"/><path fill="#fff" d="M186 30h16l10 10h-26z"/><path d="M150 54v8h30" fill="none"/>
+              <circle cx="30" cy="66" r="9" fill="#fff"/><circle cx="54" cy="66" r="9" fill="#fff"/><circle cx="160" cy="66" r="9" fill="#fff"/><circle cx="204" cy="66" r="9" fill="#fff"/><path d="M0 77h240" stroke-width="1" fill="none"/>
+            </svg>
+            <figcaption><span class="tbc">Semi-remorque</span><small>Pour le lot complet.</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--r dark" id="partout" aria-labelledby="partout-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Où</p>
+        <h2 class="big" id="partout-h">Chez vous.<br><em>Partout.</em></h2>
+        <ul class="reach">
+          <li><h3>Enlèvement où que vous soyez</h3><p>Nous venons chercher votre marchandise sur place, quelle que soit votre adresse en France.</p></li>
+          <li><h3>Livraison partout en France</h3><p>Une palette ou un camion complet, en urgence ou à date fixe.</p></li>
+          <li><h3>Et au-delà des frontières</h3><p>Belgique, pays voisins, plus loin si besoin. Indiquez la destination, nous vous répondons.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec tint" id="methode" aria-labelledby="methode-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Méthode</p>
+        <div class="sec-head">
+          <h2 class="h2" id="methode-h">De votre demande à la livraison, quatre étapes.</h2>
+          <p class="lead">Vous avez toujours le même interlocuteur. Et chaque transport a son numéro de suivi : vous voyez en ligne où en est votre marchandise.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="n">01</span><h3>Demande</h3><p>Vous remplissez la demande de devis en ligne, ou vous nous appelez directement.</p></li>
+          <li><span class="n">02</span><h3>Devis</h3><p>Vous recevez un prix clair, <span class="tbc">sous 1 heure ouvrée</span>. Vous validez, le transport est planifié.</p></li>
+          <li><span class="n">03</span><h3>Enlèvement</h3><p>Le véhicule adapté se présente chez vous à l'heure convenue.</p></li>
+          <li><span class="n">04</span><h3>Livraison</h3><p>Vous suivez le transport en ligne avec votre numéro de suivi, jusqu'à la signature du destinataire.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec sec--r light" id="pourquoi" aria-labelledby="pourquoi-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Pourquoi nous</p>
+        <div class="sec-head">
+          <h2 class="h2" id="pourquoi-h">Vos transports restent entre vous et nous.</h2>
+        </div>
+        <ul class="why">
+          <li><h3>Un seul interlocuteur</h3><p>La personne qui chiffre votre transport est celle qui le suit et qui vous rappelle. Vous n'expliquez votre besoin qu'une fois.</p></li>
+          <li><h3>Réponse rapide</h3><p>Un devis <span class="tbc">sous 1 heure ouvrée</span>. Pour une urgence, un appel suffit : vous savez tout de suite si un véhicule peut partir.</p></li>
+          <li><h3>Suivi en ligne</h3><p>Chaque transport a son numéro de suivi. Vous savez où est votre marchandise sans avoir à appeler.</p></li>
+          <li><h3>Confidentialité</h3><p>Nous ne parlons à personne de ce que vous transportez, ni de vos clients, ni de vos prix. C'est la règle pour toute l'équipe.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec dark" id="transporteurs" aria-labelledby="transporteurs-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Transporteurs · commissionnaires · affréteurs</p>
+        <div class="grid">
+          <div class="band-main">
+            <h2 class="h2" id="transporteurs-h">Un renfort fiable quand vos camions sont tous sortis.</h2>
+            <p class="lead" style="margin-top:20px">Une traction à couvrir, une tournée récurrente à confier, un pic d'activité. Nous roulons pour vous, sous vos consignes, avec vos documents.</p>
+            <div class="band-cta">
+              <a class="btn btn-quote" href="#devis" data-who="transporteur">Proposer une mission <span class="arr" aria-hidden="true">→</span></a>
+              <span class="tel"><span class="tbc">03 XX XX XX XX</span></span>
+            </div>
+          </div>
+          <ul class="band-list band-side">
+            <li>Vos clients restent vos clients.</li>
+            <li>Lettre de voiture renseignée et retournée.</li>
+            <li>Un interlocuteur joignable pendant le transport.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--r light" id="questions" aria-labelledby="questions-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Questions</p>
+        <div class="grid">
+          <div class="faq-head"><h2 class="h2" id="questions-h">Les questions qu'on nous pose.</h2></div>
+          <div class="faq">
+            <details open>
+              <summary>Pouvez-vous enlever aujourd'hui ?</summary>
+              <p>Pour une urgence, le plus rapide est d'appeler le <span class="tbc">03 XX XX XX XX</span>. Vous savez tout de suite si un véhicule est disponible et à quelle heure il peut être chez vous.</p>
+            </details>
+            <details>
+              <summary>De quoi avez-vous besoin pour chiffrer ?</summary>
+              <p>Le lieu d'enlèvement, le lieu de livraison, la date, la nature de la marchandise, son poids et ses dimensions. Tout est demandé dans le formulaire de devis.</p>
+            </details>
+            <details>
+              <summary>Prenez-vous une seule palette ?</summary>
+              <p>Oui. Nous transportons en lot partiel comme en lot complet : <span class="tbc">de la palette au camion complet</span>.</p>
+            </details>
+            <details>
+              <summary>Je ne suis pas dans le Nord, pouvez-vous venir ?</summary>
+              <p>Oui. Nous enlevons et livrons partout en France et au-delà. Indiquez simplement vos deux villes dans la demande.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec dark" id="contact" aria-labelledby="contact-h">
+      <div class="sec-in">
+        <span class="node" aria-hidden="true"></span>
+        <p class="km mono">Arrivée</p>
+        <h2 class="big" id="contact-h" style="font-size:clamp(44px, 9vw, 128px)">Une phrase,<br><em>un prix.</em></h2>
+        <div class="end-cta">
+          <a class="btn btn-quote btn-lg" href="#devis">Écrire ma demande <span class="arr" aria-hidden="true">→</span></a>
+          <p class="tel-block" style="margin:0">
+            <span class="tel-num"><span class="tbc">03 XX XX XX XX</span></span>
+            <span class="tel-sub"><span class="tbc">Du lundi au vendredi, 6h à 19h</span></span>
+          </p>
+        </div>
+        <div class="sites">
+          <div><p class="mono">Téléphone</p><p class="v"><span class="tbc">03 XX XX XX XX</span></p></div>
+          <div><p class="mono">Email</p><p class="v"><span class="tbc">contact@nordtransam.fr</span></p></div>
+          <div><p class="mono">Horaires</p><p class="t"><span class="tbc">Du lundi au vendredi, 6h à 19h</span></p></div>
+          <div><p class="mono">Départ des camions</p><p class="t">Templemars, près de Lille</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot dark">
+  <div class="foot-in">
+    <p class="foot-mark" aria-hidden="true">NORDTRANSAM</p>
+    <div class="foot-row">
+      <p>NORDTRANSAM SAS · SIREN 811 058 494 · RCS Arras · Mentions légales</p>
+      <p>Transport routier de marchandises depuis 2015</p>
+    </div>
+    <p class="foot-note">Maquette. Les éléments soulignés en pointillés sont à confirmer avec Nordtransam.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <p class="dock-num" id="dock-num" hidden><b><span class="tbc">03 XX XX XX XX</span></b><span><span class="tbc">Du lundi au vendredi, 6h à 19h</span></span></p>
+  <button class="btn btn-call" type="button" id="dock-call" aria-expanded="false" aria-controls="dock-num">Appeler</button>
+  <a class="btn btn-quote" href="#devis">Devis</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Road: winds between section sides, a truck follows the scroll ---------- */
+  (function initRoute() {
+    var route = $('route'), svg = $('route-svg');
+    if (!route || !svg) return;
+    var paths = ['.r-edge', '.r-road', '.r-dash', '.r-draw'].map(function (s) { return svg.querySelector(s); });
+    var draw = paths[3], truck = svg.querySelector('.r-truck');
+    if (!draw || !draw.getTotalLength) return;
+    var secs = Array.prototype.slice.call(route.querySelectorAll('.sec'));
+    var nodes = secs.map(function (s) { return s.querySelector('.node'); });
+    var STEP = 6, len = 0, ys = [], nodeYs = [], cur = 0, target = 0, raf = 0;
+
+    function build() {
+      route.classList.add('is-live');
+      var r0 = route.getBoundingClientRect();
+      var pts = secs.map(function (s, i) {
+        var b = s.getBoundingClientRect(), n = nodes[i].getBoundingClientRect();
+        var pad = parseFloat(getComputedStyle(s.querySelector('.sec-in')).paddingTop) || 64;
+        return { x: Math.round(n.left + n.width / 2 - r0.left), y: n.top + n.height / 2 - r0.top, top: b.top - r0.top, bottom: b.bottom - r0.top, pad: pad };
+      });
+      var d = 'M' + pts[0].x + ' 0 L' + pts[0].x + ' ' + pts[0].y;
+      for (var i = 0; i < pts.length - 1; i++) {
+        var a = pts[i], b = pts[i + 1];
+        var k = Math.max(18, Math.min(a.pad, b.pad) - 24);
+        var yA = a.bottom - k, yB = b.top + k;
+        d += ' L' + a.x + ' ' + yA;
+        /* S curve from one side to the other in the gap between two sections; straight on phones */
+        d += Math.abs(a.x - b.x) > 2
+          ? ' C' + a.x + ' ' + yB + ' ' + b.x + ' ' + yA + ' ' + b.x + ' ' + yB
+          : ' L' + b.x + ' ' + yB;
+        d += ' L' + b.x + ' ' + b.y;
+      }
+      var end = pts[pts.length - 1];
+      d += ' L' + end.x + ' ' + (end.bottom - Math.max(18, end.pad - 24));
+      paths.forEach(function (p) { p.setAttribute('d', d); });
+      len = draw.getTotalLength();
+      ys = [];
+      for (var l = 0; l <= len; l += STEP) ys.push(draw.getPointAtLength(l).y);
+      nodeYs = pts.map(function (p) { return p.y; });
+      draw.style.strokeDasharray = len + ' ' + len;
+    }
+    function lengthAtY(y) {
+      if (!ys.length || y <= ys[0]) return 0;
+      if (y >= ys[ys.length - 1]) return len;
+      var lo = 0, hi = ys.length - 1;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (ys[mid] < y) lo = mid; else hi = mid; }
+      var span = ys[hi] - ys[lo] || 1;
+      return Math.min(len, (lo + (y - ys[lo]) / span) * STEP);
+    }
+    function paint() {
+      draw.style.strokeDashoffset = Math.max(0, len - cur);
+      var p = draw.getPointAtLength(cur), q = draw.getPointAtLength(Math.min(len, cur + 3));
+      if (q.x === p.x && q.y === p.y) { q = p; p = draw.getPointAtLength(Math.max(0, cur - 3)); }
+      var ang = (q.y === p.y && q.x === p.x) ? 90 : Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+      var at = draw.getPointAtLength(cur);
+      var small = window.innerWidth < 1000 ? ' scale(.9)' : ' scale(1.3)';
+      /* Hidden until its trailer has fully entered the road, so it never overlaps the strip above */
+      truck.style.opacity = cur < 60 ? 0 : 1;
+      truck.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')' + small);
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.toggle('is-passed', at.y >= nodeYs[i] - 1.5);
+    }
+    function measure() {
+      var rr = route.getBoundingClientRect();
+      target = lengthAtY(window.innerHeight * 0.56 - rr.top);
+    }
+    function frame() {
+      raf = 0;
+      var diff = target - cur;
+      if (Math.abs(diff) < 0.6) cur = target; else cur += diff * 0.16;
+      paint();
+      if (cur !== target) raf = requestAnimationFrame(frame);
+    }
+    function kick() { measure(); if (!raf) raf = requestAnimationFrame(frame); }
+    function refresh() {
+      try { build(); } catch (e) { route.classList.remove('is-live'); return; }
+      if (reduce) { cur = target = len; paint(); return; }
+      measure(); cur = Math.min(cur, len); paint(); kick();
+    }
+    refresh();
+    if (!route.classList.contains('is-live')) return;
+    if (!reduce) window.addEventListener('scroll', kick, { passive: true });
+    var pending = 0;
+    function later() { if (pending) return; pending = requestAnimationFrame(function () { pending = 0; refresh(); }); }
+    window.addEventListener('resize', later);
+    if (window.ResizeObserver) new ResizeObserver(later).observe(route);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  })();
+
+  /* ---------- Quote sentence ---------- */
+  var form = $('quote-form'), done = $('quote-done'), step2 = $('step-2');
+  var next = $('f-next'), submit = $('f-submit'), hint = $('f-hint'), error = $('form-error');
+  var STEP1 = ['f-goods', 'f-weight', 'f-dims', 'f-pickup', 'f-delivery', 'f-date'];
+  var STEP2 = ['f-firstname', 'f-name', 'f-company', 'f-phone', 'f-email'];
+  var now = new Date();
+  var iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  $('f-date').min = iso;
+
+  /* Two short steps: the trip first, then who to call back. Without JS the whole sentence shows. */
+  function setStep(n) {
+    step2.hidden = n === 1; submit.hidden = n === 1; next.hidden = n !== 1;
+    hint.hidden = false; error.textContent = '';
+  }
+  setStep(1);
+
+  function valid(id) {
+    var v = $(id).value.trim();
+    if (!v) return false;
+    if (id === 'f-weight') return /^\d+([.,]\d+)?$/.test(v) && parseFloat(v.replace(',', '.')) > 0;
+    if (id === 'f-phone') return v.replace(/\D/g, '').length >= 9;
+    if (id === 'f-email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if (id === 'f-date') return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso;
+    return true;
+  }
+  function mark(id) {
+    var ok = valid(id), f = $(id);
+    f.closest('.blank').classList.toggle('is-invalid', !ok);
+    if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true');
+    return ok;
+  }
+  function checkAll(ids) {
+    var bad = ids.filter(function (id) { return !mark(id); });
+    if (bad.length) {
+      error.textContent = bad.length === 1 ? 'Il manque une information dans la phrase.' : 'Il manque ' + bad.length + ' informations dans la phrase.';
+      $(bad[0]).focus();
+      return false;
+    }
+    error.textContent = '';
+    return true;
+  }
+  STEP1.concat(STEP2).forEach(function (id) {
+    $(id).addEventListener('input', function () { if ($(id).hasAttribute('aria-invalid')) mark(id); });
+  });
+  /* Weight in kilos: digits only, one decimal separator at most; letters never get in */
+  $('f-weight').addEventListener('input', function () {
+    var f = $('f-weight'), clean = f.value.replace(/[^0-9.,]/g, '');
+    var m = /^(\d*)([.,]?)(\d*)/.exec(clean);
+    clean = m ? m[1] + m[2] + m[3] : '';
+    if (clean !== f.value) f.value = clean;
+  });
+  /* Enter in the first part of the sentence moves on instead of submitting */
+  STEP1.forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' && step2.hidden) { e.preventDefault(); next.click(); } });
+  });
+  next.addEventListener('click', function () {
+    if (!checkAll(STEP1)) return;
+    setStep(2);
+    $('f-firstname').focus();
+  });
+
+  function frDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) return value;
+    return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (step2.hidden) { next.click(); return; }
+    if (!checkAll(STEP1.concat(STEP2))) return;
+    $('r-goods').textContent = [$('f-goods').value.trim(), $('f-weight').value.trim() + ' kg', $('f-dims').value.trim()].join(' · ');
+    $('r-pickup').textContent = $('f-pickup').value.trim();
+    $('r-delivery').textContent = $('f-delivery').value.trim();
+    $('r-date').textContent = frDate($('f-date').value);
+    form.hidden = true; done.hidden = false;
+    done.focus({ preventScroll: true });
+    $('devis').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  $('quote-edit').addEventListener('click', function () { done.hidden = true; form.hidden = false; $('f-goods').focus(); });
+
+  /* Shipper or carrier: the sentence adapts */
+  var WORDS = {
+    expediteur: ['Bonjour, je souhaite faire enlever', 'à', 'pour une livraison à'],
+    transporteur: ['Bonjour, je cherche un renfort pour transporter', 'de', 'vers']
+  };
+  function setWho(value) {
+    var w = WORDS[value] || WORDS.expediteur;
+    $('s-lead').textContent = w[0]; $('s-from').textContent = w[1]; $('s-to').textContent = w[2];
+    var radio = form.querySelector('input[name="who"][value="' + value + '"]');
+    if (radio) radio.checked = true;
+  }
+  form.querySelectorAll('input[name="who"]').forEach(function (r) {
+    r.addEventListener('change', function () { setWho(r.value); });
+  });
+  function openForm() { done.hidden = true; form.hidden = false; }
+  document.querySelectorAll('[data-who]').forEach(function (a) {
+    a.addEventListener('click', function () { openForm(); setWho(a.getAttribute('data-who')); });
+  });
+  /* Service buttons note the kind of transport in the optional field */
+  document.querySelectorAll('[data-prefill]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      openForm();
+      var notes = $('f-notes');
+      if (notes.value.trim() && !/^Type de transport/.test(notes.value)) return;
+      notes.value = 'Type de transport : ' + a.getAttribute('data-prefill');
+    });
+  });
+  document.querySelectorAll('a[href="#devis"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (form.hidden) return;
+      window.setTimeout(function () { $('f-goods').focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    });
+  });
+
+  /* Phone dock: "Appeler" shows the number as readable text */
+  var call = $('dock-call'), num = $('dock-num');
+  call.addEventListener('click', function () {
+    var open = num.hidden;
+    num.hidden = !open;
+    call.setAttribute('aria-expanded', String(open));
+    call.textContent = open ? 'Masquer le numéro' : 'Appeler';
+  });
+})();
+</script>
+
+</body>
+</html>
