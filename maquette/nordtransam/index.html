@@ -199,10 +199,15 @@ h1 .hl { color: var(--signal); }
 .route.is-live .node { display: block; }
 .node.is-passed { background: var(--signal); }
 .km { color: var(--soft); margin-bottom: 22px; font-weight: 500; }
+/* Tracking stamps: a small date and time appears at each road point once the truck has passed it */
+.stamp { display: inline-block; margin-left: 10px; padding: 3px 6px; background: var(--signal); color: var(--ink); font: 700 10px/1.2 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; border-radius: 2px; opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s; }
+.stamp.is-on { opacity: 1; transform: none; }
+.stamp--end { position: absolute; margin: 0; z-index: 4; }
 @media (min-width: 1000px) {
   .sec-in { padding-inline: calc(var(--gut-l) + var(--lane)) calc(var(--gut-r) + var(--lane)); }
   .node { left: calc(var(--gut-l) + var(--lane) / 2 - 7px); }
   .sec--r .node { left: auto; right: calc(var(--gut-r) + var(--lane) / 2 - 7px); }
+  .sec--r .km .stamp { position: absolute; margin: 0; top: calc(var(--pad) - 1px); right: calc(var(--gut-r) + var(--lane)); }
 }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; }
 .grid > * { min-width: 0; }
@@ -659,6 +664,18 @@ h1 .hl { color: var(--signal); }
     var secs = Array.prototype.slice.call(route.querySelectorAll('.sec'));
     var nodes = secs.map(function (s) { return s.querySelector('.node'); });
     var STEP = 6, len = 0, ys = [], nodeYs = [], cur = 0, target = 0, raf = 0;
+    /* Tracking stamps: today's date, one time per road point, then the delivery at the end of the road */
+    var now = new Date(), day = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2);
+    var TIMES = ['06:40', '08:15', '09:50', '11:20', '13:05', '14:30', '15:45'];
+    function stamp(text) { var el = document.createElement('span'); el.className = 'stamp'; el.textContent = text; return el; }
+    var stamps = secs.map(function (s, i) {
+      var el = stamp((i === 0 ? 'Enlevé · ' : '') + day + ' · ' + (TIMES[i] || TIMES[TIMES.length - 1]));
+      s.querySelector('.km').appendChild(el);
+      return el;
+    });
+    var endStamp = stamp('Livré · ' + day + ' · 16:20');
+    endStamp.className += ' stamp--end';
+    secs[secs.length - 1].querySelector('.sec-in').appendChild(endStamp);
 
     function build() {
       route.classList.add('is-live');
@@ -681,7 +698,11 @@ h1 .hl { color: var(--signal); }
         d += ' L' + b.x + ' ' + b.y;
       }
       var end = pts[pts.length - 1];
-      d += ' L' + end.x + ' ' + (end.bottom - Math.max(18, end.pad - 24));
+      var endY = end.bottom - Math.max(18, end.pad - 24);
+      d += ' L' + end.x + ' ' + endY;
+      var box = endStamp.parentNode.getBoundingClientRect();
+      endStamp.style.left = (end.x + r0.left - box.left + 18) + 'px';
+      endStamp.style.top = (endY + r0.top - box.top - 18) + 'px';
       paths.forEach(function (p) { p.setAttribute('d', d); });
       len = draw.getTotalLength();
       ys = [];
@@ -707,7 +728,12 @@ h1 .hl { color: var(--signal); }
       /* Hidden until its trailer has fully entered the road, so it never overlaps the strip above */
       truck.style.opacity = cur < 60 ? 0 : 1;
       truck.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')' + small);
-      for (var i = 0; i < nodes.length; i++) nodes[i].classList.toggle('is-passed', at.y >= nodeYs[i] - 1.5);
+      for (var i = 0; i < nodes.length; i++) {
+        var passed = at.y >= nodeYs[i] - 1.5;
+        nodes[i].classList.toggle('is-passed', passed);
+        stamps[i].classList.toggle('is-on', passed);
+      }
+      endStamp.classList.toggle('is-on', len > 0 && cur >= len - 2);
     }
     function measure() {
       var rr = route.getBoundingClientRect();
