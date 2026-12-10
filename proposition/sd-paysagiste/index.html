@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre site web, S.D Paysagiste</title>
+<style>
+:root{--bg:#f7faf5;--alt:#ecf3e7;--card:#ffffff;--fg:#1f2a1e;--muted:#5f6b5c;--line:#d9e4d3;--brand:#33703f;--brand-ink:#ffffff;--accent:#dcecdd;--font:Georgia, 'Times New Roman', serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141a13;--alt:#1d251b;--card:#222c20;--fg:#eef3ea;--muted:#aab6a5;--line:#33402f;--brand:#93d29f;--accent:#1d251b;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--brand)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 48px}
+.exemple{background:#fff3cd;color:#664d03;text-align:center;font-size:13px;padding:8px 12px;font-weight:600}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--font);font-size:clamp(26px,6vw,40px);line-height:1.15;margin:10px 0 14px}
+h2{font-family:var(--font);font-size:clamp(21px,4.6vw,28px);line-height:1.2;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 4px}
+.lead{font-size:18px;color:var(--fg)}
+section{margin-top:44px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.browser{margin-top:22px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--alt);border-bottom:1px solid var(--line)}
+.bar>span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.url{flex:1;min-width:0;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock{font-size:14px}
+.m-nav{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.m-nav b{font-family:var(--font);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:13px;flex:none}
+.m-logo-img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.m-call{padding:6px 12px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:12px;text-decoration:none}
+.m-hero{padding:34px 18px;text-align:center;background:linear-gradient(135deg,var(--brand),var(--accent));background-size:cover;background-position:center;color:#fff}
+.m-hero h3{font-family:var(--font);font-size:clamp(22px,5.5vw,32px);margin:10px 0 4px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.m-hero p{margin:0 0 14px;opacity:.95}
+.m-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#2b2326;font-size:12px;font-weight:700}
+.m-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.m-btn{padding:8px 14px;border-radius:999px;background:#fff;color:#2b2326;font-weight:700;font-size:13px}
+.m-btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+.m-section{padding:18px 16px}
+.m-section.alt{background:var(--alt)}
+.m-title{font-family:var(--font);font-weight:700;font-size:17px;margin-bottom:10px}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.m-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.m-card b{display:block;color:var(--brand)}
+.m-card span{color:var(--muted);font-size:13px}
+.m-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 16px 16px}
+.m-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.m-reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.m-review{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.m-review p{margin:4px 0;font-size:13px}
+.m-review span{color:var(--muted);font-size:12px}
+.m-stars{color:#e0a100;letter-spacing:1px}
+.m-info{margin:0;color:var(--muted)}
+.m-info b{color:var(--fg)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item p{margin:0;color:var(--muted)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:#d98a1c}
+.gains{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.gains li{background:var(--alt);border-radius:12px;padding:12px 14px 12px 40px;position:relative}
+.gains li::before{content:"✓";position:absolute;left:14px;top:11px;color:var(--brand);font-weight:800}
+.stage{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 14px}
+.stage .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.stage-t{flex:1 1 220px;font-weight:600}
+.stage-t .muted{font-weight:400;color:var(--muted)}
+.stage-p{font-family:var(--font);font-size:22px;font-weight:700}
+.stage-p small{font-size:14px;font-weight:400;color:var(--muted)}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 12px}
+.formula{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 46px}
+.formula h3{margin:0;font-size:17px}
+.formula p{margin:2px 0 0;color:var(--muted)}
+.formula .radio{position:absolute;left:16px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.formula.pick{border:2px solid var(--brand)}
+.formula.pick .radio{border-color:var(--brand);box-shadow:inset 0 0 0 4px var(--card);background:var(--brand)}
+.badge{position:absolute;top:-11px;right:14px;background:var(--brand);color:var(--brand-ink);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.formula p.nets{font-size:13px;margin-top:4px}
+.one{margin:0;color:var(--muted)}
+.example{margin:6px 0 0;font-weight:700}
+.terms{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.price{font-family:var(--font);font-size:26px;font-weight:700;margin:4px 0 6px}
+.price small{font-size:14px;font-weight:400;color:var(--muted)}
+.was{font-size:15px;color:var(--muted);text-decoration:line-through;margin-left:8px;font-weight:400}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.step p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:8px 0 0}
+.final{text-align:center;background:var(--alt);border-radius:20px;padding:28px 18px}
+.final .cta{justify-content:center}
+footer{margin-top:36px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="eyebrow">Proposition de site web · 10/12/2026</div>
+  <h1>S.D Paysagiste : vos clients vous donnent <a class="g-link" href="https://maps.google.com/?cid=12777725759914278911" target="_blank" rel="noopener">5,0 sur Google</a>, il ne vous manque que votre site web</h1>
+  <p class="lead">Bonjour, 12 avis, une note que peu de paysagistes atteignent. J&#x27;ai imaginé le site web qui va avec, à vos couleurs, avec vos vrais avis. Il est juste en dessous.</p>
+  <div class="cta"><a class="btn" href="https://tidycal.com/ultrafacile/revue-audit">Choisir un créneau de 20 min</a><a class="btn ghost" href="tel:+33646561787">Ou appelez-moi au 06 46 56 17 87</a></div>
+
+  <section>
+    <h2>Voici à quoi pourrait ressembler votre site web</h2>
+    <div class="browser" aria-label="Aperçu de votre futur site web">
+  <div class="bar"><span></span><span></span><span></span><div class="url">sd-paysagiste.fr</div></div>
+  <div class="mock">
+    <div class="m-nav"><span class="m-logo">SP</span><b>S.D Paysagiste</b><a class="m-call" href="#offre" tabindex="-1">Appeler</a></div>
+    <div class="m-hero" style="background-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55)),url(https://lh3.googleusercontent.com/grass-cs/AABkmLeivC1xwbiDdb6AuXBuJVC3CFJHT_PtNfwGrRUgQ2hNdNz6ZZ7a2pKKBX_drvFiRaKLRcNVCp25dD9UMnh0NQDwcEDzKuEfpkx63a7HAkC5wLZc0PTN-ybhJtnTAMqRE7h-wjNKjvrBR7w=w426-h240-k-no)">
+      <span class="m-badge"><a class="g-link" href="https://maps.google.com/?cid=12777725759914278911" target="_blank" rel="noopener">5,0 ★ · 12 avis Google</a></span>
+      <h3>S.D Paysagiste</h3>
+      <p>Paysagiste à Lunel-Viel</p>
+      <div class="m-ctas"><span class="m-btn">Nous contacter</span><span class="m-btn ghost">Nos horaires</span></div>
+    </div>
+    <div class="m-section"><div class="m-title">Ce que nous faisons</div><div class="m-grid"><div class="m-card"><b>Entretien de jardin</b><span>Tonte, taille, désherbage : un travail rapide et soigné.</span></div><div class="m-card"><b>Aménagement</b><span>Massifs, plantations, allées.</span></div><div class="m-card"><b>Taille de haies et d&#x27;arbustes</b><span>Un jardin net, des déchets évacués.</span></div><div class="m-card"><b>Devis gratuit</b><span>Des prix raisonnables, vos clients le disent.</span></div></div></div>
+    <div class="m-gallery"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfkUUKVeRNWCDy9BTg8qECT8ZAyQ0eCOps1gyV5na_SPB53dmi5at2FJz_3y_RekeBuNg93cJhZLjLmboKMtWSgqphj7lJ3sil63C3vqwImgAv0X4S_F6bYY0Ab1DrLo91C3FE5xidNP8E=w140-h186-k-no" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/a/ACg8ocLd5ouyCmqRkqe2He7wuWeTAJlGWzavwffgkSMkiW--0K6rhQ=w36-h36-p-rp-mo-br100" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/a/ACg8ocIbzNqjw9n6OClMnXWuTR4xxVLpTi-FL8bPRlBlsxgvzq3f7Q=w36-h36-p-rp-mo-br100" alt="" loading="lazy"></div>
+    <div class="m-section alt"><div class="m-title">Ils en parlent mieux que nous</div><div class="m-reviews"><div class="m-review"><div class="m-stars" aria-label="5 sur 5">★★★★★</div><p>« Très satisfait du travail réalisé par SD Paysagiste à candillargues! Travail sérieux, soigné et professionnel. Équipe réactive, à l’écoute et de bon conseil. Le chantier a été réalisé proprement, avec un résultat impeccable. Je recommande vivement SD Paysagist… »</p><span>Samuel A.</span></div><div class="m-review"><div class="m-stars" aria-label="5 sur 5">★★★★★</div><p>« Très bonne entreprise, personnel sérieux et très professionnel, rapide et efficace, chantier très propre en fin de travaux. Ravi de cette entreprise. A recommander. »</p><span>Lindsay D.</span></div><div class="m-review"><div class="m-stars" aria-label="5 sur 5">★★★★★</div><p>« J’ai fait appel au service de cette société pour de l’abattage d’arbres et le taillage de mes haies de jardin, honnêtement je n’ai rien à dire ,équipe agréable ,réactive et à l’écoute . Le travail quand à lui était impeccable et fait rapidement . Je suis très… »</p><span>Salomé H.</span></div></div></div>
+    <div class="m-section"><div class="m-title">Nous trouver</div><p class="m-info">236 Chem. des Tasques, 34400 Lunel-Viel<br>Lundi au vendredi 6 h 30 - 21 h, samedi 6 h 30 - 21 h, dimanche 8 h - 19 h<br><b>06 41 91 87 79</b></p></div>
+  </div>
+</div>
+    <p class="note">Un premier aperçu, fait à partir de votre fiche Google et de vos réseaux. Le vrai se construit avec vous : vos photos, vos mots, vos couleurs, et vous validez chaque étape.</p>
+  </section>
+
+  <section>
+    <h2>Ce qui se passe aujourd'hui</h2>
+    <div class="item"><span class="dot"></span><div><h3>Premier à Lunel-Viel, 6e à Lunel</h3><p>Relevé du 10 décembre sur Google Maps : 1er sur 87 sur « paysagiste Lunel-Viel », mais 6e sur 84 sur « paysagiste Lunel », la ville où cherchent le plus de clients. Sans site web, Google a peu de choses à montrer sur vous au-delà de votre commune.</p></div></div><div class="item"><span class="dot"></span><div><h3>Votre fiche Google ne renvoie vers rien</h3><p>Pas de site web, pas de page : un client qui veut en savoir plus avant d&#x27;appeler n&#x27;a que vos 12 avis à lire.</p></div></div><div class="item"><span class="dot"></span><div><h3>Les questions qu&#x27;on vous pose dix fois par semaine n&#x27;ont pas de réponse en ligne</h3><p>Communes où vous intervenez, prix d&#x27;un entretien, délai : un site web y répond à votre place, de jour comme de nuit.</p></div></div>
+  </section>
+
+  <section>
+    <h2>Ce que vous y gagnez</h2>
+    <ul class="gains"><li>Être trouvé à Lunel comme à Lunel-Viel</li><li>Vos 12 avis, vos photos de chantier et vos horaires réunis sur une page à vous</li><li>Moins d&#x27;appels pour les mêmes questions, plus de demandes de devis déjà prêtes</li></ul>
+  </section>
+
+  <section id="offre">
+    <h2>Les tarifs, hors taxes</h2>
+    <div class="stage"><span class="n">1</span><div class="stage-t">Votre site web <span class="muted">· créé pour vous, en ligne en quinze jours</span></div><div class="stage-p">490 € HT <small>une fois</small><span class="was">1 490 €</span></div></div>
+    <div class="stage"><span class="n">2</span><div class="stage-t">Puis choisissez <b>une</b> formule par mois</div></div>
+    <div class="formulas">
+      <div class="formula"><span class="radio"></span><h3>En ligne</h3><div class="price">59 € <small>HT / mois</small></div><p>Votre site web tenu à jour</p></div>
+      <div class="formula pick"><span class="radio"></span><span class="badge">Le plus choisi</span><h3>Recommandé</h3><div class="price">179 € <small>HT / mois</small></div><p>+ on vous trouve sur Google et sur les moteurs de recherche IA</p></div>
+      <div class="formula"><span class="radio"></span><h3>Partout</h3><div class="price">380 € <small>HT / mois</small></div><p>+ vos réseaux sociaux gérés</p><p class="nets">Facebook, Instagram, LinkedIn, Google Business</p></div>
+    </div>
+    <p class="one">Une seule formule à la fois. Vous en changez quand vous voulez.</p>
+    <p class="example">Exemple : 490 € une fois, puis 179 € par mois. C'est tout.</p>
+    <p class="terms">Engagement 12 mois · garantie 90 jours · le site web vous appartient</p>
+  </section>
+
+  <section>
+    <h2>Comment ça se passe</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>20 minutes ensemble</h3><p>Au téléphone ou en visio : ce que vous aimez dans cet aperçu, ce que vous changeriez, vos photos.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Je construis, vous validez</h3><p>Vous voyez chaque étape avant la mise en ligne. Rien ne part sans votre accord.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Vous êtes en ligne en quinze jours</h3><p>Et vous gardez la main : textes, photos et horaires se changent en deux minutes.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Les questions qu'on me pose</h2>
+    <details><summary>Ma page Instagram ne suffit pas ?</summary><p>Elle est parfaite pour montrer votre travail à ceux qui vous suivent déjà. Un site web, lui, est ce que Google montre à ceux qui ne vous connaissent pas encore, au moment où ils cherchent.</p></details>
+    <details><summary>Je n'ai pas le temps de m'en occuper.</summary><p>C'est le principe : je m'occupe de tout, vous relisez et vous validez. Comptez une heure de votre temps en tout.</p></details>
+    <details><summary>Je ne suis pas à l'aise avec l'informatique.</summary><p>Vous n'avez rien à installer. Et le jour où vous voulez changer une photo, c'est aussi simple que sur votre téléphone, ou je le fais pour vous.</p></details>
+    <details><summary>Et si je veux arrêter ?</summary><p>Après l'engagement, vous arrêtez quand vous voulez. Et le site web reste à vous : si vous partez, vous partez avec.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>On en parle 20 minutes ?</h2>
+    <p>Vous me dites ce que vous en pensez, sans engagement. Et si ce n'est pas le moment, un simple « pas maintenant » me suffit.</p>
+    <div class="cta"><a class="btn" href="https://tidycal.com/ultrafacile/revue-audit">Choisir un créneau de 20 min</a><a class="btn ghost" href="tel:+33646561787">Ou appelez-moi au 06 46 56 17 87</a></div>
+  </section>
+
+  <footer>Proposition préparée par Sabine Caizergues, <a href="https://sabinecaizergues.fr">sabinecaizergues.fr</a> · relevés du 10/12/2026 sur votre fiche Google et vos réseaux publics.</footer>
+</main>
+</body>
+</html>
