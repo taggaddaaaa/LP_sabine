@@ -59,6 +59,30 @@ section{padding-block:40px}
 footer{font-size:13px;color:var(--muted);padding-block:24px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.plan{transition:transform .2s}.plan:hover{transform:translateY(-2px)}}
+/* offer: one plan (2026-12-10) */
+.stage{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px}
+.stage .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--bg);font-weight:800;font-size:14px}
+.stage-t{flex:1 1 220px;font-weight:700}
+.stage-p{font-size:22px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.stage-p small{font-size:13px;color:var(--muted);font-weight:500}
+.was{font-size:14px;color:var(--muted);text-decoration:line-through;margin-left:6px;font-weight:500}
+.stage-list{margin:0 0 22px;padding-left:20px;color:var(--muted);font-size:15px}
+.stage-list li{margin-bottom:3px}
+@media (min-width:600px){.stage-list{padding-left:58px}}
+.formulas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:6px 0 12px}
+.formula{position:relative;background:var(--card);border:1px solid var(--line);padding:16px 16px 16px 46px;min-width:0}
+.formula h3{margin:0;font-size:17px}
+.formula .price{font-size:22px;font-weight:800;color:var(--brand);margin-top:2px;font-variant-numeric:tabular-nums}
+.formula .price small{font-size:13px;color:var(--muted);font-weight:500}
+.formula p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.formula .radio{position:absolute;left:16px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.formula.pick{border:2px solid var(--brand)}
+.formula.pick .radio{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 4px var(--card)}
+.badge{position:absolute;top:-11px;right:14px;background:var(--brand);color:var(--bg);font-size:12px;font-weight:700;padding:3px 10px}
+.formula p.nets{font-size:13px;margin-top:4px}
+.one{color:var(--muted);font-size:15px}
+.example{margin-top:6px;font-weight:700}
+.terms{margin-top:10px;font-size:14px;color:var(--muted)}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -116,11 +140,17 @@ footer a{color:var(--muted)}
 
 <div class="wrap"><section>
   <h2>Les tarifs, hors taxes</h2>
-  <div class="offer">
-    <div class="plan"><div class="eyebrow">Une fois</div><div class="price">490 € HT</div><h3>Remise à niveau du site web existant</h3><ul><li>Votre site web gardé et remis à niveau, sans tout refaire</li><li>Mentions légales et politique de confidentialité rédigées</li><li>Une page par prestation et par commune, rédigées</li><li>Fiche Google, page Facebook et Instagram remis d'aplomb et reliés au site web</li><li>Un espace simple pour modifier vous-même textes, photos, tarifs et horaires</li><li>Livré en quinze jours, validation à chaque étape</li></ul></div>
-    <div class="plan"><div class="eyebrow">Chaque mois</div><div class="price">179 € HT <small>/ mois</small></div><h3>Recommandé</h3><ul><li>Hébergement, nom de domaine, sauvegardes, sécurité et mises à jour techniques faites pour vous</li><li>Un contact direct : moi, pas un ticket. Une modification par mois faite pour vous</li><li>Une nouvelle page commune ou prestation chaque mois</li><li>Fiche Google tenue à jour, réponses aux avis</li><li>Votre position chaque mois, captures à l'appui : sur Google, et aussi sur ChatGPT et les assistants IA, parce qu'aujourd'hui on leur demande « un coiffeur près de Castelnau-le-Lez » comme on le tapait sur Google</li></ul><div class="guarantee"><b>Engagement 12 mois, garantie 90 jours.</b> Au bout de trois mois, je vous montre la mesure ; si rien n'a bougé, vous arrêtez là, sans rien devoir pour la suite. Et le site web vous appartient : si vous partez, vous partez avec.</div></div>
-  </div>
-  <p style="margin-top:18px;color:var(--muted);font-size:15px">Et plus tard, quand tout ça tourne, la formule <b style="color:var(--fg)">Partout, 380 € HT par mois</b>. Ce n'est pas un supplément : elle remplace Recommandé. Vous passez de 179 € à 380 € par mois, pas 179 + 380. Elle garde tout ce que Recommandé contient et y ajoute vos réseaux : Instagram et Facebook remis à niveau, puis vos publications écrites à partir de vos photos du quotidien, validées par vous en un clic sur votre téléphone et publiées sur Instagram, Facebook et la fiche Google en même temps, pour construire votre image et faire grandir l'entreprise. On n'en parle que quand le site web et Google font déjà leur travail.</p>
+    <div class="stage"><span class="n">1</span><div class="stage-t">Remise à niveau du site web existant</div><div class="stage-p">490 € HT <small>une fois</small></div></div>
+    <ul class="stage-list"><li>Votre site web gardé et remis à niveau, sans tout refaire</li><li>Mentions légales et politique de confidentialité rédigées</li><li>Une page par prestation et par commune, rédigées</li><li>Fiche Google, page Facebook et Instagram remis d'aplomb et reliés au site web</li><li>Un espace simple pour modifier vous-même textes, photos, tarifs et horaires</li><li>Livré en quinze jours, validation à chaque étape</li></ul>
+    <div class="stage"><span class="n">2</span><div class="stage-t">Puis choisissez <b>une</b> formule par mois</div></div>
+    <div class="formulas">
+      <div class="formula"><span class="radio"></span><h3>En ligne</h3><div class="price">59 € <small>HT / mois</small></div><p>Votre site web tenu à jour</p></div>
+      <div class="formula pick"><span class="radio"></span><span class="badge">Le plus choisi</span><h3>Recommandé</h3><div class="price">179 € <small>HT / mois</small></div><p>+ on vous trouve sur Google et sur les moteurs de recherche IA</p></div>
+      <div class="formula"><span class="radio"></span><h3>Partout</h3><div class="price">380 € <small>HT / mois</small></div><p>+ vos réseaux sociaux gérés</p><p class="nets">Facebook, Instagram, LinkedIn, Google Business</p></div>
+    </div>
+    <p class="one">Une seule formule à la fois. Vous en changez quand vous voulez.</p>
+    <p class="example">Exemple : 490 € une fois, puis 179 € par mois. C'est tout.</p>
+    <p class="terms">Engagement 12 mois · garantie 90 jours · le site web vous appartient</p>
   <p style="margin-top:14px;color:var(--fg);font-size:15px">Un seul balayage de plus par semaine paie tout ça plusieurs fois dans l'année.</p>
   <div class="cta">
     <a class="btn" href="https://tidycal.com/ultrafacile/revue-audit">Réserver la revue de mon audit (20 min)</a>
