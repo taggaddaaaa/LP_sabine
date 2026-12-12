@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Audit Les Secrets d'Ambre</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+/* Layout: one column, 720px, section bands in the client's own colors. Reads top to bottom like a short report. */
+:root{
+  --bg:#fcf9f2; --alt:#f5edd8; --fg:#1f1a12; --muted:#5f574a; --brand:#8a6a06; --line:#e6dcc2;
+  --ok:#2f6b2f; --warn:#9a6a00; --bad:#9c2f1f; --card:#ffffff;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Nunito Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151310;--alt:#1e1a14;--fg:#f2ece0;--muted:#b5ac9b;--brand:#f3c212;--line:#332c20;--ok:#8fcf8f;--warn:#e6b84a;--bad:#f08a78;--card:#1a1713;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151310;--alt:#1e1a14;--fg:#f2ece0;--muted:#b5ac9b;--brand:#f3c212;--line:#332c20;--ok:#8fcf8f;--warn:#e6b84a;--bad:#f08a78;--card:#1a1713;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 56px}
+.band{background:var(--alt)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--brand);margin-top:8px}
+h2{font-size:22px;font-weight:800;margin-bottom:16px}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+.lead{font-size:18px;color:var(--fg);margin-top:16px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.tile .v{font-size:26px;font-weight:800;line-height:1.1}
+.tile .l{font-size:13px;color:var(--muted);margin-top:4px}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+section{padding-block:40px}
+.list{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:10px 1fr;gap:14px;align-items:start}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:8px}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+.item p{color:var(--muted);margin-top:4px;font-size:15px}
+.item code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--alt);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+.step .n{font-weight:800;color:var(--brand);font-size:14px;letter-spacing:.06em}
+.step p{color:var(--muted);font-size:15px;margin-top:4px}
+.stage{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px}
+.stage .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--bg);font-weight:800;font-size:14px}
+.stage-t{flex:1 1 220px;font-weight:700}
+.stage-p{font-size:22px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.stage-p small{font-size:13px;color:var(--muted);font-weight:500}
+.was{font-size:14px;color:var(--muted);text-decoration:line-through;margin-left:6px;font-weight:500}
+.stage-list{margin:0 0 22px;padding-left:20px;color:var(--muted);font-size:15px}
+.stage-list li{margin-bottom:3px}
+@media (min-width:600px){.stage-list{padding-left:58px}}
+.formulas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:6px 0 12px}
+.formula{position:relative;background:var(--card);border:1px solid var(--line);padding:16px 16px 16px 46px;min-width:0}
+.formula h3{margin:0;font-size:17px}
+.formula .price{font-size:22px;font-weight:800;color:var(--brand);margin-top:2px;font-variant-numeric:tabular-nums}
+.formula .price small{font-size:13px;color:var(--muted);font-weight:500}
+.formula p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.formula .radio{position:absolute;left:16px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.formula.pick{border:2px solid var(--brand)}
+.formula.pick .radio{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 4px var(--card)}
+.badge{position:absolute;top:-11px;right:14px;background:var(--brand);color:var(--bg);font-size:12px;font-weight:700;padding:3px 10px}
+.formula p.nets{font-size:13px;margin-top:4px}
+.one{color:var(--muted);font-size:15px}
+.example{margin-top:6px;font-weight:700}
+.terms{margin-top:10px;font-size:14px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.btn{background:var(--brand);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 18px;display:inline-block}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--warn);outline-offset:3px}
+.tel{font-weight:600;color:var(--fg)}
+footer{font-size:13px;color:var(--muted);padding-block:24px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="eyebrow">Audit de visibilité · 12 décembre 2026</div>
+  <h1>Les Secrets d'Ambre : <a class="g-link" href="https://maps.google.com/?cid=16769855768864754483" target="_blank" rel="noopener">4,9 sur Google</a> et 5e à Montpellier, absent de « hammam Montpellier », de Castelnau-le-Lez et de Lattes</h1>
+  <p class="lead">Aurore, vos clientes vous mettent <a class="g-link" href="https://maps.google.com/?cid=16769855768864754483" target="_blank" rel="noopener">4,9 sur Google</a>. Quand on cherche « institut de beauté Montpellier » sur Google Maps, vous sortez 5e sur 53, et 6e sur « soin visage Montpellier ». Mais sur « hammam Montpellier », vous n'êtes dans aucun des 13 résultats, vous êtes 49e sur « épilation Montpellier », et à Castelnau-le-Lez, Lattes, Juvignac ou Saint-Jean-de-Védas, vous n'apparaissez pas. Votre site web Jimdo n'aide pas : un accueil sans titre principal, le mot « Montpellier » répété 88 fois, et une page Mentions légales vide.</p>
+  <div class="meta">
+    <span>Site web : <b><a href="https://www.lessecretsdambre.com/" target="_blank" rel="noopener">lessecretsdambre.com</a></b></span>
+    <span>Fait avec : <b>Jimdo, 38 adresses dans le plan du site web</b></span>
+    <span>Fiche Google : <b><a href="https://maps.google.com/?cid=16769855768864754483" target="_blank" rel="noopener">4,9 / 5</a></b></span>
+    <span>Réseaux : <b>Facebook (652 abonnés) et Instagram reliés au site web (<a href="https://www.facebook.com/LesSecretsDAmbre" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/lessecretsdambre/" target="_blank" rel="noopener">Instagram</a>)</b></span>
+  </div>
+  <div class="score">
+    <div class="tile"><div class="v bad">À refaire</div><div class="l">Site web</div></div>
+    <div class="tile"><div class="v warn">À corriger</div><div class="l">Référencement local</div></div>
+    <div class="tile"><div class="v ok">Excellent</div><div class="l">Fiche Google et avis</div></div>
+    <div class="tile"><div class="v bad">À corriger</div><div class="l">Obligations légales</div></div>
+  </div>
+</div>
+
+<div class="band"><div class="wrap"><section style="padding-block:0">
+  <h2>Ce qui est déjà bien</h2>
+  <div class="list">
+    <div class="item"><span class="dot ok"></span><div><h3><a class="g-link" href="https://maps.google.com/?cid=16769855768864754483" target="_blank" rel="noopener">4,9 sur Google</a>, et la 5e place à Montpellier</h3><p>Relevé du 12 décembre sur Google Maps : 5e sur 53 sur « institut de beauté Montpellier », 5e sur 33 sur « institut de beauté oriental Montpellier », 6e sur 57 sur « soin visage Montpellier ». Avec <a class="g-link" href="https://maps.google.com/?cid=16769855768864754483" target="_blank" rel="noopener">4,9 sur Google</a>, votre fiche est votre meilleur commercial, et peu d'instituts de la ville peuvent en dire autant.</p></div></div>
+    <div class="item"><span class="dot ok"></span><div><h3>Une fiche Google reliée et cohérente</h3><p>La fiche affiche la même adresse (17 rue Lunaret) et le même numéro (06 62 36 01 08) que le site web et que votre page Facebook, elle renvoie bien vers <a class="g-link" href="https://www.lessecretsdambre.com/" target="_blank" rel="noopener">lessecretsdambre.com</a> et propose la réservation en ligne. Beaucoup d'instituts se trompent là-dessus, pas vous.</p></div></div>
+    <div class="item"><span class="dot ok"></span><div><h3>Une vraie différence, bien racontée</h3><p>Institut bio éco-labellisé par la Chambre des métiers, épilation orientale au miel, hammam et sauna infrarouge privatifs, kobido, soins maman et bébé : votre site web a du contenu (872 mots sur la page Hammam, 2 395 sur les soins du visage) et une page par prestation. C'est une base rare, il manque la structure qui la fait lire.</p></div></div>
+  </div>
+</section></div></div>
+
+<div class="wrap"><section>
+  <h2>Ce qui vous fait perdre des clientes aujourd'hui</h2>
+  <div class="list">
+    <div class="item"><span class="dot bad"></span><div><h3>5e sur « institut de beauté Montpellier », absente sur « hammam » et dans les communes voisines</h3><p>Relevé du 12 décembre sur Google Maps : absente des 13 résultats de « hammam Montpellier », alors que vous avez une page entière dessus ; 49e sur 58 sur « épilation Montpellier », 56e sur 57 sur « esthéticienne Montpellier » ; absente des 57 résultats de « institut de beauté Castelnau-le-Lez », des 54 de Lattes, des 24 de Juvignac et des 54 de Saint-Jean-de-Védas. Vos clientes viennent de toute la métropole, mais votre site web ne parle que de Montpellier, et il en parle mal : Google ne retient qu'une partie de ce que vous faites.</p></div></div>
+    <div class="item"><span class="dot bad"></span><div><h3>Pas assez de contenu pour ChatGPT et les assistants IA</h3><p>Aujourd'hui, de plus en plus de gens ne tapent plus leur recherche sur Google : ils demandent directement à ChatGPT ou à un autre assistant IA « un institut de beauté bio à Montpellier ». Pour recommander quelqu'un, ces assistants lisent les sites web et cherchent deux choses : une fiche d'identité cachée dans le code (qui vous êtes, où, quels services, vos avis) et un petit fichier de présentation pensé pour eux, le <code>llms.txt</code>, le nouveau standard de ce référencement. Votre site web a des textes, mais ni l'un ni l'autre : <code>/llms.txt</code> répond « page introuvable », et le code ne contient aucune fiche d'identité, ni votre adresse, ni vos soins, ni vos avis. Un assistant IA n'a presque rien à dire de vous quand on lui demande un hammam ou une épilation au miel à Montpellier.</p></div></div>
+    <div class="item"><span class="dot bad"></span><div><h3>Un accueil sans titre principal, et « Montpellier » répété 88 fois</h3><p>Le titre principal de votre accueil (balise H1) est vide : il contient un espace. Il n'y a aucun sous-titre (H2, H3) sur la page, et le pied de page aligne une liste de mots-clés, « Lashlift Montpellier, Browlift Montpellier, Manucure Montpellier, Pédicure Montpellier, Bar à ongles Montpellier… » : « Montpellier » apparaît 88 fois sur l'accueil. Google lit ça comme du remplissage et le pénalise, pas comme du contenu. À l'inverse, la page Épilation porte quatre titres principaux, tous « MEILLEURE EPILATION MONTPELLIER ».</p></div></div>
+    <div class="item"><span class="dot bad"></span><div><h3>Une page Mentions légales vide</h3><p>Votre page Mentions légales (<code>/about/</code>) n'affiche que le menu et les liens du pied de page : ni raison sociale, ni SIRET, ni hébergeur. Ce n'est pas un reproche, Jimdo ne prévient pas, mais c'est obligatoire dès qu'il y a un formulaire de contact, et il y en a un sur votre page Nous écrire.</p></div></div>
+    <div class="item"><span class="dot bad"></span><div><h3>Jimdo vous loue votre site web</h3><p>Un site web Jimdo ne se déménage pas : si vous arrêtez l'abonnement, il disparaît, et les réglages de référencement local y restent limités. Le pied de page affiche d'ailleurs les mentions d'une boutique en ligne que vous n'avez pas (« TVA incluse », « Conditions de livraison et de paiement », « Rétractation du contrat ») et les boutons « Connexion, Déconnecter, Modifier » de l'éditeur. C'est pour ça que je ne travaille pas le référencement sur Jimdo : je refais le site web, et il vous appartient.</p></div></div>
+    <div class="item"><span class="dot warn"></span><div><h3>Un titre d'onglet qui finit en « ::.institut..beaute..oriental.:: »</h3><p>Toutes vos pages portent en fin de titre « ::.institut..beaute..oriental.:: », et la description de l'accueil envoyée à Google s'arrête net à « Institut de beauté Montpellier Les Secrets d » : l'apostrophe a coupé la phrase. C'est ce que vos futures clientes lisent dans la liste de résultats avant de cliquer.</p></div></div>
+    <div class="item"><span class="dot warn"></span><div><h3>Un accueil qui réserve par téléphone et par Planity, sans le dire à Google</h3><p>La page Nous écrire renvoie au téléphone et à la plateforme Planity, mais ce lien de réservation n'est pas relié à Google comme sur votre fiche, et la page d'accueil pèse 79 Ko de code avant les photos, dont une bannière de 143 Ko non chargée à la demande. Sur un téléphone, c'est ce qui fait partir une cliente avant d'avoir vu vos soins.</p></div></div>
+  </div>
+</section></div>
+
+<div class="band"><div class="wrap"><section style="padding-block:0">
+  <h2>Ce que je ferais, dans l'ordre</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>Un nouveau site web sur mesure, qui vous appartient</h3><p>Une page par prestation (épilation au miel, hammam et sauna, soins du visage et kobido, soins du corps et minceur, onglerie, beauté du regard, maquillage permanent, maman et bébé), vos avis Google affichés, un bouton de réservation sur chaque page, de vraies mentions légales, une fiche d'identité complète et un <code>llms.txt</code> pour Google et les assistants IA. Vos textes actuels sont repris et structurés, votre nom de domaine est conservé, et vous modifiez vous-même textes, photos et tarifs.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Des pages qui répondent aux recherches</h3><p>Castelnau-le-Lez, Lattes, Juvignac, Saint-Jean-de-Védas, Le Crès, Pérols : une page par commune, écrite à partir de vos soins et de vos clientes réelles, et une page « hammam Montpellier » qui sort enfin, pour que votre 4,9 serve sur toute la métropole.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Une fiche Google et des réseaux reliés et tenus</h3><p>Je relie la fiche, le site web, votre page Facebook et votre compte Instagram, je tiens prestations, zone et photos à jour, je réponds aux avis avec vous, et je vous montre chaque mois où vous en êtes, sur Google et sur ChatGPT.</p></div></div>
+  </div>
+</section></div></div>
+
+<div class="wrap"><section>
+  <h2>Les tarifs, hors taxes</h2>
+    <div class="stage"><span class="n">1</span><div class="stage-t">Nouveau site web sur mesure</div><div class="stage-p">490 € HT <small>une fois</small><span class="was">1 490 €</span></div></div>
+    <ul class="stage-list"><li>Site web sur mesure, à vous, pas loué</li><li>Une page par prestation et par commune, vos avis affichés, bouton de réservation</li><li>Nom de domaine conservé, mentions légales et politique de confidentialité rédigées</li><li>Fiche Google, page Facebook et Instagram remis d'aplomb et reliés</li><li>Un espace simple pour modifier vous-même textes, photos, tarifs et horaires</li><li>Livré en quinze jours, validation à chaque étape</li></ul>
+    <div class="stage"><span class="n">2</span><div class="stage-t">Puis choisissez <b>une</b> formule par mois</div></div>
+    <div class="formulas">
+      <div class="formula"><span class="radio"></span><h3>En ligne</h3><div class="price">59 € <small>HT / mois</small></div><p>Votre site web tenu à jour</p></div>
+      <div class="formula pick"><span class="radio"></span><span class="badge">Le plus choisi</span><h3>Recommandé</h3><div class="price">179 € <small>HT / mois</small></div><p>+ on vous trouve sur Google et sur les moteurs de recherche IA</p></div>
+      <div class="formula"><span class="radio"></span><h3>Partout</h3><div class="price">380 € <small>HT / mois</small></div><p>+ vos réseaux sociaux gérés</p><p class="nets">Facebook, Instagram, LinkedIn, Google Business</p></div>
+    </div>
+    <p class="one">Une seule formule à la fois. Vous en changez quand vous voulez.</p>
+    <p class="example">Exemple : 490 € une fois, puis 179 € par mois. C'est tout.</p>
+    <p class="terms">Engagement 12 mois · garantie 90 jours · le site web vous appartient</p>
+  <p style="margin-top:14px;color:var(--fg);font-size:15px">Une seule cliente de plus par semaine en hammam ou en soin du visage paie tout ça plusieurs fois dans l'année.</p>
+  <div class="cta">
+    <a class="btn" href="https://tidycal.com/ultrafacile/revue-audit">Réserver la revue de mon audit (20 min)</a>
+    <span class="tel">06 46 56 17 87</span>
+  </div>
+</section></div>
+
+<div class="band"><div class="wrap"><section style="padding-block:0" id="questions">
+  <div class="eyebrow">Trois minutes, cinq questions</div>
+  <h2 style="margin-top:8px">Avant même de m'appeler, répondez à ça</h2>
+  <p class="lead" style="font-size:16px;color:var(--muted);margin-top:0;margin-bottom:24px">Ce sont les cinq questions que je pose à chaque première rencontre. Vos réponses me disent par où commencer, et vous disent si ça vaut la peine de me parler. Même « je ne sais pas » est une réponse utile. À la fin, votre mail de réponse est prêt, vous n'avez qu'à l'envoyer.</p>
+  <form id="quiz" class="quiz" autocomplete="off">
+    <fieldset>
+      <legend>1. Qui a fait votre site web actuel ?</legend>
+      <label><input type="radio" name="q1" value="moi" data-echo="Vous avez donc la main. C&#x27;est le cas le plus simple : on peut commencer la semaine prochaine."> Moi-même</label>
+      <label><input type="radio" name="q1" value="proche" data-echo="Un proche qui a bien travaillé. Je lui laisse le mérite et je prends la suite sans rien casser."> Un proche, un ami</label>
+      <label><input type="radio" name="q1" value="presta" data-echo="Dans ce cas la première chose à vérifier, c&#x27;est ce que vous possédez vraiment : le nom de domaine, les fichiers, les accès."> Un prestataire, une agence</label>
+      <label><input type="radio" name="q1" value="nsp" data-echo="C&#x27;est plus courant que vous ne le pensez. Je retrouve ça en dix minutes avec vous, c&#x27;est compris dans le premier appel."> Je ne sais plus vraiment</label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Avez-vous les accès ? Identifiants de l'hébergement, du nom de domaine, de l'administration du site web.</legend>
+      <label><input type="radio" name="q2" value="oui" data-echo="Parfait. Avec les accès, on peut démarrer tout de suite."> Oui, je les ai quelque part</label>
+      <label><input type="radio" name="q2" value="partiel" data-echo="C&#x27;est le point à régler en premier, avant tout le reste. Sans ça, personne ne peut travailler sur votre site web, pas même vous."> Certains, pas tous</label>
+      <label><input type="radio" name="q2" value="non" data-echo="Alors aujourd&#x27;hui votre site web ne vous appartient pas vraiment. On commence par récupérer ce qui est à vous, c&#x27;est ma première mission."> Non</label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Êtes-vous encore engagé avec quelqu'un pour ce site web ? Abonnement, contrat de maintenance, hébergement payé à un tiers.</legend>
+      <label><input type="radio" name="q3" value="non" data-echo="Vous êtes libre. Rien ne retient le démarrage."> Non, rien</label>
+      <label><input type="radio" name="q3" value="oui" data-echo="Pas un problème, mais à regarder ensemble : ce que vous payez, pour quoi, et jusqu&#x27;à quand. Souvent on paie pour des choses qui ne servent plus."> Oui, je paie encore quelque chose</label>
+      <label><input type="radio" name="q3" value="nsp" data-echo="Un coup d&#x27;œil à vos prélèvements suffit. Je vous dis quoi chercher lors de l&#x27;appel."> Je ne sais pas</label>
+    </fieldset>
+    <fieldset>
+      <legend>4. Aujourd'hui, vos clientes viennent surtout de…</legend>
+      <label><input type="radio" name="q4" value="bao" data-echo="Le bouche-à-oreille est votre force, et il a un plafond : il ne vous amène que les voisins de vos clients. Google amène ceux qui ne vous connaissent pas encore."> Du bouche-à-oreille</label>
+      <label><input type="radio" name="q4" value="google" data-echo="Logique : 4,9 sur Google et la 5e place à Montpellier. La même mécanique peut jouer sur « hammam », à Castelnau-le-Lez et à Lattes, il lui manque juste les pages."> De Google, de la fiche et des avis</label>
+      <label><input type="radio" name="q4" value="insta" data-echo="Instagram et Facebook montrent votre cocon, mais une cliente de Lattes qui cherche un hammam le tape sur Google. Les deux ensemble, c&#x27;est là que ça décolle."> Des réseaux sociaux</label>
+      <label><input type="radio" name="q4" value="nsp" data-echo="Vous le saurez précisément d&#x27;ici trois mois : c&#x27;est l&#x27;une des premières choses que je mets en place."> Je ne sais pas trop</label>
+    </fieldset>
+    <fieldset>
+      <legend>5. Combien de rendez-vous en plus par mois changeraient votre année ?</legend>
+      <label><input type="radio" name="q5" value="2" data-echo="Deux ou trois rendez-vous de plus par mois, c&#x27;est à portée : il suffit de sortir sur « hammam Montpellier » ou à Castelnau comme vous sortez sur « institut de beauté Montpellier »."> Deux ou trois</label>
+      <label><input type="radio" name="q5" value="5" data-echo="Cinq rendez-vous de plus par mois, c&#x27;est un objectif réaliste à six mois vu votre note, avec une page par soin et une page par commune de la métropole."> Cinq</label>
+      <label><input type="radio" name="q5" value="10" data-echo="Dix, ça veut dire recruter. On en parle sérieusement, avec un plan en deux temps."> Dix et plus</label>
+    </fieldset>
+  </form>
+  <div id="echo" class="echo" hidden></div>
+  <div id="verdict" class="verdict" hidden>
+    <h3>Vous êtes à un mail de la réponse</h3>
+    <p id="verdict-text"></p>
+    <div class="cta" style="margin-top:16px">
+      <a class="btn" id="mail-btn" href="#">Envoyer mes réponses à Sabine</a>
+      <button type="button" class="btn ghost" id="copy-btn">Copier le mail</button>
+      <a class="btn ghost" href="https://tidycal.com/ultrafacile/revue-audit">Ou réserver la revue de mon audit (20 min)</a>
+    </div>
+    <pre id="mail-preview" class="preview" aria-live="polite"></pre>
+  </div>
+</section></div></div>
+
+<style>
+.quiz{display:grid;gap:22px}
+.quiz fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.quiz legend{font-weight:600;margin-bottom:6px;text-wrap:balance}
+.quiz label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:10px 12px;cursor:pointer;font-size:15px}
+.quiz label:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.quiz input{margin-top:3px;accent-color:var(--brand)}
+.echo{margin-top:18px;padding:14px 16px;border-left:3px solid var(--brand);background:var(--card);font-size:15px}
+.verdict{margin-top:24px;padding:20px;background:var(--card);border:1px solid var(--line)}
+.verdict p{color:var(--muted);margin-top:8px}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);font:inherit;font-weight:600;cursor:pointer;padding:11px 18px}
+.preview{margin:16px 0 0;white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);background:var(--alt);padding:12px;max-width:100%;overflow-x:auto}
+</style>
+<script>
+(function(){
+  var form=document.getElementById('quiz'),echo=document.getElementById('echo'),verdict=document.getElementById('verdict');
+  var mailBtn=document.getElementById('mail-btn'),copyBtn=document.getElementById('copy-btn'),preview=document.getElementById('mail-preview'),vt=document.getElementById('verdict-text');
+  var TO='sabine@ultrafacile.fr',SUBJECT="Les Secrets d'Ambre : mes réponses à votre audit",SIGN="Aurore\nLes Secrets d'Ambre",SITE="lessecretsdambre.com",DEM="Rendez-vous";
+  function val(q){var el=form.querySelector('input[name='+q+']:checked');return el?el.value:'';}
+  function answers(){var o={};['q1','q2','q3','q4','q5'].forEach(function(q){var el=form.querySelector('input[name='+q+']:checked');o[q]=el?el.parentNode.textContent.trim():null;});return o;}
+  function verdictText(){
+    var v=val('q2');
+    if(v==='non'||v==='partiel')return "Votre priorité n'est pas le référencement, c'est de reprendre la main sur votre propre site web. Je commence par là, et c'est compris dans le forfait. Envoyez-moi vos réponses, je vous dis dès demain ce qu'il faut récupérer et auprès de qui.";
+    if(val('q5')==='10')return "Avec 4,9 sur Google et un institut éco-labellisé, dix rendez-vous de plus, c'est sérieux. Envoyez vos réponses, je prépare un plan chiffré soin par soin et commune par commune avant qu'on se parle.";
+    return "Tout est réuni : 4,9 sur Google, une vraie différence bio et des textes déjà écrits. Il ne manque qu'un site web qui vous appartient et qui les fait lire. Envoyez-moi ces réponses, je reviens vers vous sous 24 h avec une date de démarrage.";
+  }
+  function body(a){
+    return 'Bonjour Sabine,\n\nJ\'ai lu votre audit de '+SITE+'. Voici mes réponses :\n\n1. Qui a fait le site web : '+(a.q1||'')+'\n2. Les accès (hébergement, domaine, administration) : '+(a.q2||'')+'\n3. Engagement en cours avec un prestataire : '+(a.q3||'')+'\n4. D\'où viennent mes clients aujourd\'hui : '+(a.q4||'')+'\n5. '+DEM+' en plus qui changeraient mon année : '+(a.q5||'')+'\n\nVous pouvez me joindre au : \nLe meilleur moment pour m\'appeler : \n\n'+SIGN;
+  }
+  function refresh(){
+    var a=answers(),done=Object.keys(a).every(function(k){return a[k];});
+    if(done){var b=body(a);vt.textContent=verdictText();preview.textContent='À : '+TO+'\nObjet : '+SUBJECT+'\n\n'+b;mailBtn.href='mailto:'+TO+'?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(b);verdict.hidden=false;verdict.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  }
+  form.addEventListener('change',function(e){if(e.target.dataset.echo){echo.textContent=e.target.dataset.echo;echo.hidden=false;}refresh();});
+  copyBtn.addEventListener('click',function(){var t=preview.textContent;function fb(){var r=document.createRange();r.selectNodeContents(preview);var s=getSelection();s.removeAllRanges();s.addRange(r);copyBtn.textContent='Texte sélectionné, copiez-le';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){copyBtn.textContent='Copié';setTimeout(function(){copyBtn.textContent='Copier le mail';},2000);},fb);}else fb();});
+})();
+</script>
+
+<div class="wrap"><footer>Audit réalisé par Sabine Caizergues · <a href="https://sabinecaizergues.fr">sabinecaizergues.fr</a> · Sites web, référencement, réseaux sociaux. Relevés faits le 12 décembre 2026 sur <a href="https://www.lessecretsdambre.com/" target="_blank" rel="noopener">lessecretsdambre.com</a>, <a href="https://maps.google.com/?cid=16769855768864754483" target="_blank" rel="noopener">la fiche Google</a> et les réseaux de l'entreprise ; les constats techniques sont vérifiables dans le code source des pages.</footer></div>
+
+</body>
+</html>
